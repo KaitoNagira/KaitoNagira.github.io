@@ -30,10 +30,14 @@ body{
 }
 
 .hero{
-    background-image:url("header.png");
-    background-size:cover;
-    background-position:center;
-    height:420px;
+    background: linear-gradient(
+        135deg,
+        #0b5394 0%,
+        #1c75bc 50%,
+        #4a90e2 100%
+    );
+
+    height:500px;
 
     display:flex;
     justify-content:center;
@@ -43,23 +47,30 @@ body{
     overflow:hidden;
     margin-bottom:30px;
 }
-
 .hero-text{
-    background:rgba(0,0,0,0.5);
+    background:rgba(0,0,0,0.35);
     color:white;
 
-    padding:30px 50px;
-    border-radius:15px;
+    padding:40px 60px;
+    border-radius:20px;
     text-align:center;
-}
 
+    backdrop-filter: blur(8px);
+}
 .hero-text h1{
-    font-size:52px;
-    margin-bottom:10px;
+    font-size:72px;
+    margin-bottom:12px;
+    letter-spacing:3px;
 }
 
-.hero-text p{
-    font-size:22px;
+.hero-text p:first-of-type{
+    font-size:28px;
+    opacity:0.9;
+}
+
+.hero-text p:last-of-type{
+    font-size:18px;
+    opacity:0.8;
 }
 
 section{
@@ -83,6 +94,13 @@ h2{
     padding:20px;
     border-radius:12px;
     margin-top:15px;
+
+    transition:0.3s;
+}
+
+.project:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.12);
 }
 
 .project h3{
