@@ -1,167 +1,554 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>隼プロジェクト | 柳樂 海翔</title>
+<title>隼プロジェクト | 柳樂 海翔</title>
 
-    <style>
-        body {
-            font-family: "Segoe UI", sans-serif;
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px;
-            background: #f5f7fa;
-            color: #333;
-            line-height: 1.8;
-        }
+<meta name="description" content="農業分野における人手不足解消に向けたスマート農業技術に関する調査研究．柳樂海翔の研究プロジェクト．">
 
-        .header {
-            background: linear-gradient(135deg, #0b5394, #1c75bc);
-            color: white;
-            padding: 50px 30px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-            text-align: center;
-        }
+<style>
 
-        .header h1 {
-            margin-bottom: 10px;
-            font-size: 2.5rem;
-        }
+/* =========================
+   Base
+========================= */
 
-        .header p {
-            font-size: 1.1rem;
-            opacity: 0.95;
-        }
+:root {
+    --background: #ffffff;
+    --surface: #f7f8fa;
+    --text: #20242b;
+    --subtext: #69717d;
+    --accent: #234b73;
+    --border: #e5e8ec;
+    --max-width: 1000px;
+}
 
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        h2 {
-            color: #0b5394;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        ul {
-            padding-left: 20px;
-        }
+body {
+    font-family:
+        "Helvetica Neue",
+        "Noto Sans JP",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
 
-        a {
-            color: #0b5394;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.9;
+    letter-spacing: 0.025em;
+}
 
-        a:hover {
-            text-decoration: underline;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        .button {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #0b5394;
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-        }
+.container {
+    width: min(100% - 48px, var(--max-width));
+    margin: auto;
+}
 
-        .button:hover {
-            background: #08457a;
-            text-decoration: none;
-        }
+/* =========================
+   Header
+========================= */
 
-        .back {
-            text-align: center;
-            margin-top: 30px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
-        @media (max-width:768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 18px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.header-link {
+    font-size: 13px;
+    color: var(--subtext);
+    transition: 0.3s;
+}
+
+.header-link:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero {
+    padding: 100px 0 85px;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 720px;
+    font-size: 15px;
+    color: var(--subtext);
+    line-height: 2;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    font-size: 12px;
+    color: var(--subtext);
+}
+
+.hero-meta span {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+}
+
+/* =========================
+   Sections
+========================= */
+
+section {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.section-content {
+    color: #505762;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.section-content p + p {
+    margin-top: 20px;
+}
+
+/* =========================
+   Survey / Research Items
+========================= */
+
+.content-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.content-list li {
+    position: relative;
+    padding: 14px 10px 14px 25px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #505762;
+}
+
+.content-list li::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 25px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* =========================
+   Keywords
+========================= */
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.keyword-list li {
+    border: 1px solid var(--border);
+    padding: 8px 15px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #505762;
+}
+
+/* =========================
+   Report
+========================= */
+
+.report-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 28px;
+}
+
+.report-info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.report-info p {
+    color: var(--subtext);
+    font-size: 12px;
+}
+
+.report-button {
+    display: inline-block;
+    flex-shrink: 0;
+
+    padding: 12px 22px;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.report-button:hover {
+    background: #173653;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    padding: 40px 0;
+    text-align: center;
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--subtext);
+    letter-spacing: 0.12em;
+}
+
+.back {
+    margin-top: 25px;
+}
+
+.back a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.back a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 36px, var(--max-width));
+    }
+
+    .header-inner {
+        padding: 15px 18px;
+    }
+
+    .hero {
+        padding: 75px 0 65px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .report-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .report-button {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <div class="header">
-        <h1>隼プロジェクト</h1>
-        <p>農業分野における人手不足解消に向けたスマート農業技術に関する調査研究</p>
+<!-- Header -->
+
+<header>
+    <div class="header-inner">
+
+        <a href="index.html" class="logo">
+            KAITO NAGIRA
+        </a>
+
+        <a href="index.html" class="header-link">
+            ← Back to Portfolio
+        </a>
+
     </div>
+</header>
 
-    <section>
-        <h2>研究背景</h2>
 
-        <p>
-            日本の農業では高齢化や担い手不足が深刻な課題となっている．
-            その解決策の一つとして，GPS自動操舵や各種センサを活用した
-            スマート農業技術が注目されている．
+<main>
+
+<!-- Hero -->
+
+<div class="hero">
+    <div class="container">
+
+        <p class="hero-label">
+            RESEARCH PROJECT / 01
         </p>
 
-        <p>
-            本研究では，実際の農業現場を訪問し，
-            スマート農業技術の活用状況と課題について調査を行った．
+        <h1>隼プロジェクト</h1>
+
+        <p class="hero-description">
+            農業分野における人手不足解消に向けた
+            スマート農業技術に関する調査研究
         </p>
-    </section>
 
-    <section>
-        <h2>研究概要</h2>
+        <div class="hero-meta">
+            <span>Smart Agriculture</span>
+            <span>Agricultural DX</span>
+            <span>Field Research</span>
+        </div>
 
-        <p>
-            GPS自動操舵田植機の見学・体験および
-            農業従事者への聞き取り調査を通じて，
-            農業分野における人手不足とスマート農業技術の現状について調査した．
-        </p>
-    </section>
+    </div>
+</div>
 
-    <section>
-        <h2>調査内容</h2>
 
-        <ul>
+<!-- Background -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">01 / Background</p>
+            <h2>研究背景</h2>
+        </div>
+
+        <div class="section-content">
+
+            <p>
+                日本の農業では高齢化や担い手不足が
+                深刻な課題となっている．
+                その解決策の一つとして，GPS自動操舵や
+                各種センサを活用したスマート農業技術が注目されている．
+            </p>
+
+            <p>
+                本研究では，実際の農業現場を訪問し，
+                スマート農業技術の活用状況と課題について調査を行った．
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Overview -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">02 / Overview</p>
+            <h2>研究概要</h2>
+        </div>
+
+        <div class="section-content">
+
+            <p>
+                GPS自動操舵田植機の見学・体験および
+                農業従事者への聞き取り調査を通じて，
+                農業分野における人手不足と
+                スマート農業技術の現状について調査した．
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Research Activities -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">03 / Research Activities</p>
+            <h2>調査内容</h2>
+        </div>
+
+        <ul class="content-list">
             <li>GPS自動操舵田植機の見学</li>
             <li>スマート農業機械の体験</li>
             <li>農業従事者への聞き取り調査</li>
             <li>人手不足に関する課題分析</li>
         </ul>
-    </section>
 
-    <section>
-        <h2>キーワード</h2>
+    </div>
+</section>
 
-        <ul>
+
+<!-- Keywords -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">04 / Keywords</p>
+            <h2>キーワード</h2>
+        </div>
+
+        <ul class="keyword-list">
             <li>スマート農業</li>
             <li>GPS自動操舵</li>
             <li>農業DX</li>
             <li>省力化技術</li>
             <li>人手不足対策</li>
         </ul>
-    </section>
 
-    <section>
-        <h2>成果物</h2>
-
-        <p>
-            <a class="button"
-               href="Hayabusa_Project_Report_v1.0.pdf"
-               target="_blank">
-                📄 研究報告書（PDF）
-            </a>
-        </p>
-    </section>
-
-    <div class="back">
-         <div class="back">
-        <a href="index.html">← トップページへ戻る</a>
     </div>
-       
+</section>
+
+
+<!-- Results -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">05 / Research Report</p>
+            <h2>研究成果</h2>
+        </div>
+
+        <div class="report-box">
+
+            <div class="report-info">
+                <h3>隼プロジェクト 研究報告書</h3>
+                <p>Hayabusa Project Report / PDF</p>
+            </div>
+
+            <a
+                class="report-button"
+                href="Hayabusa_Project_Report_v1.0.pdf"
+                target="_blank"
+                rel="noopener noreferrer">
+                VIEW REPORT →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- Footer -->
+
+<footer>
+    <div class="container">
+
+        <p>© 2026 Kaito Nagira</p>
+
+        <div class="back">
+            <a href="index.html">← Back to Portfolio</a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
