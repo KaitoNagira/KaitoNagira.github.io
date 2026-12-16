@@ -1,178 +1,678 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Fuji Project | 柳樂 海翔</title>
+<title>富士プロジェクト | 柳樂 海翔</title>
 
-    <style>
-        body {
-            font-family: "Segoe UI", sans-serif;
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px;
-            background: #f5f7fa;
-            color: #333;
-            line-height: 1.8;
-        }
+<meta name="description" content="韓国の青少年における日本の製造業および技術力に対する認識に関する研究．柳樂海翔の研究プロジェクト．">
 
-        .header {
-            background: linear-gradient(135deg, #0b5394, #1c75bc);
-            color: white;
-            padding: 50px 30px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-            text-align: center;
-        }
+<style>
 
-        .header h1 {
-            margin-bottom: 10px;
-            font-size: 2.5rem;
-        }
+/* =========================
+   Base
+========================= */
 
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
+:root {
+    --background: #ffffff;
+    --surface: #f7f8fa;
+    --text: #20242b;
+    --subtext: #69717d;
+    --accent: #234b73;
+    --border: #e5e8ec;
+    --max-width: 1000px;
+}
 
-        h2 {
-            color: #0b5394;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        ul {
-            padding-left: 20px;
-        }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
-        a {
-            color: #0b5394;
-            text-decoration: none;
-            font-weight: bold;
-        }
+body {
+    font-family:
+        "Helvetica Neue",
+        "Noto Sans JP",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
 
-        a:hover {
-            text-decoration: underline;
-        }
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.9;
+    letter-spacing: 0.025em;
+}
 
-        .back {
-            text-align: center;
-            margin-top: 30px;
-        }
-    </style>
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(100% - 48px, var(--max-width));
+    margin: auto;
+}
+
+/* =========================
+   Header
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 18px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.header-link {
+    font-size: 13px;
+    color: var(--subtext);
+    transition: 0.3s;
+}
+
+.header-link:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero {
+    padding: 100px 0 85px;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 720px;
+    font-size: 15px;
+    color: var(--subtext);
+    line-height: 2;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    font-size: 12px;
+    color: var(--subtext);
+}
+
+.hero-meta span {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+}
+
+/* =========================
+   Sections
+========================= */
+
+section {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.section-content {
+    color: #505762;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.section-content p + p {
+    margin-top: 20px;
+}
+
+/* =========================
+   Survey Overview
+========================= */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.overview-item {
+    padding: 22px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.overview-label {
+    display: block;
+    font-size: 11px;
+    color: var(--subtext);
+    margin-bottom: 8px;
+}
+
+.overview-value {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   List
+========================= */
+
+.content-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.content-list li {
+    position: relative;
+    padding: 14px 10px 14px 25px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #505762;
+}
+
+.content-list li::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 25px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* =========================
+   Progress
+========================= */
+
+.progress-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.progress-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px 5px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.status {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 2px;
+}
+
+.completed {
+    background: #edf3f7;
+    color: #234b73;
+}
+
+.ongoing {
+    background: #f5f0e5;
+    color: #8a682d;
+}
+
+/* =========================
+   Keywords
+========================= */
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.keyword-list li {
+    border: 1px solid var(--border);
+    padding: 8px 15px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #505762;
+}
+
+/* =========================
+   Results
+========================= */
+
+.result-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 3px;
+}
+
+.result-box p {
+    font-size: 14px;
+    color: var(--subtext);
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    padding: 40px 0;
+    text-align: center;
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--subtext);
+    letter-spacing: 0.12em;
+}
+
+.back {
+    margin-top: 25px;
+}
+
+.back a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.back a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 36px, var(--max-width));
+    }
+
+    .header-inner {
+        padding: 15px 18px;
+    }
+
+    .hero {
+        padding: 75px 0 65px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-item {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <div class="header">
-        <h1>富士プロジェクト</h1>
-        <p>韓国の青少年における日本の製造業および技術力に対する認識</p>
+<!-- Header -->
+
+<header>
+    <div class="header-inner">
+
+        <a href="index.html" class="logo">
+            KAITO NAGIRA
+        </a>
+
+        <a href="index.html" class="header-link">
+            ← Back to Portfolio
+        </a>
+
     </div>
+</header>
 
-    <section>
 
-        <h2>研究背景</h2>
+<main>
 
-        <p>
-            日本の製造業は，自動車，工作機械，精密機器などの分野で世界的に高い評価を受けている．
-            一方で，海外の若者が日本の製造業や技術力をどのように認識しているかについては，
-            十分に明らかになっていない．
+<!-- Hero -->
+
+<div class="hero">
+    <div class="container">
+
+        <p class="hero-label">
+            RESEARCH PROJECT / 02
         </p>
 
-        <p>
-            特に韓国は日本と経済的・技術的な結び付きが強く，
-            製造業分野では競争と協力の両面を持つ重要な国である．
-            そこで本研究では，韓国の青少年を対象として，
-            日本の製造業および技術力に対する認識を調査を行った．
+        <h1>富士プロジェクト</h1>
+
+        <p class="hero-description">
+            韓国の青少年における日本の製造業および
+            技術力に対する認識
         </p>
 
-    </section>
+        <div class="hero-meta">
+            <span>International Research</span>
+            <span>Manufacturing Industry</span>
+            <span>Survey Research</span>
+        </div>
 
-    <section>
+    </div>
+</div>
 
-        <h2>研究目的</h2>
 
-        <p>
-            韓国の青少年が日本の製造業および技術力をどのように認識しているのかを明らかにし，
-            海外から見た日本のものづくり産業の評価について考察することを目的としました．
-        </p>
+<!-- Background -->
 
-    </section>
+<section>
+    <div class="container">
 
-    <section>
+        <div class="section-heading">
+            <p class="section-label">01 / Background</p>
+            <h2>研究背景</h2>
+        </div>
 
-        <h2>調査概要</h2>
+        <div class="section-content">
 
-        <ul>
-            <li>調査対象：韓国の青少年</li>
-            <li>調査方法：アンケート調査</li>
-            <li>調査地域：韓国</li>
-            <li>分析方法：集計および自由記述分析</li>
-        </ul>
+            <p>
+                日本の製造業は，自動車，工作機械，精密機器などの分野で
+                世界的に高い評価を受けている．
+                一方で，海外の若者が日本の製造業や技術力を
+                どのように認識しているかについては，
+                十分に明らかになっていない．
+            </p>
 
-    </section>
+            <p>
+                特に韓国は日本と経済的・技術的な結び付きが強く，
+                製造業分野では競争と協力の両面を持つ重要な国である．
+                そこで本研究では，韓国の青少年を対象として，
+                日本の製造業および技術力に対する認識を調査した．
+            </p>
 
-    <section>
+        </div>
 
-        <h2>主な調査項目</h2>
+    </div>
+</section>
 
-        <ul>
+
+<!-- Purpose -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">02 / Objective</p>
+            <h2>研究目的</h2>
+        </div>
+
+        <div class="section-content">
+
+            <p>
+                韓国の青少年が日本の製造業および技術力を
+                どのように認識しているのかを明らかにし，
+                海外から見た日本のものづくり産業の評価について
+                考察することを目的とする．
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Overview -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">03 / Methodology</p>
+            <h2>調査概要</h2>
+        </div>
+
+        <div class="overview">
+
+            <div class="overview-item">
+                <span class="overview-label">調査対象</span>
+                <span class="overview-value">韓国の青少年</span>
+            </div>
+
+            <div class="overview-item">
+                <span class="overview-label">調査方法</span>
+                <span class="overview-value">アンケート調査</span>
+            </div>
+
+            <div class="overview-item">
+                <span class="overview-label">調査地域</span>
+                <span class="overview-value">韓国</span>
+            </div>
+
+            <div class="overview-item">
+                <span class="overview-label">分析方法</span>
+                <span class="overview-value">集計および自由記述分析</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Survey Items -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">04 / Survey Items</p>
+            <h2>主な調査項目</h2>
+        </div>
+
+        <ul class="content-list">
             <li>日本製品に対する印象</li>
             <li>日本企業の技術力に対する評価</li>
             <li>日本の製造業に対する認識</li>
             <li>韓国企業との比較認識</li>
         </ul>
 
-    </section>
-<section>
-
-    <h2>キーワード</h2>
-
-    <ul>
-        <li>日本の製造業</li>
-        <li>技術力</li>
-        <li>国際比較研究</li>
-        <li>アンケート調査</li>
-        <li>韓国の青少年</li>
-        <li>国際理解</li>
-    </ul>
-
+    </div>
 </section>
-    <section>
 
-        <h2>進捗状況</h2>
 
-        <ul>
-            <li>研究テーマ設定 ✅</li>
-            <li>先行研究調査 ✅</li>
-            <li>アンケート設計 ✅</li>
-            <li>現地調査 ✅</li>
-            <li>データ分析 ✅</li>
-            <li>論文執筆 ✅</li>
-            <li>発表準備中 🔄</li>
+<!-- Keywords -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">05 / Keywords</p>
+            <h2>キーワード</h2>
+        </div>
+
+        <ul class="keyword-list">
+            <li>日本の製造業</li>
+            <li>技術力</li>
+            <li>国際比較研究</li>
+            <li>アンケート調査</li>
+            <li>韓国の青少年</li>
+            <li>国際理解</li>
         </ul>
 
-    </section>
-
-    <section>
-
-        <h2>成果物</h2>
-
-        <p>
-            現在，研究成果の発表準備を進めている．
-        </p>
-
-    </section>
-
-    <div class="back">
-        <a href="index.html">← トップページへ戻る</a>
     </div>
+</section>
+
+
+<!-- Progress -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">06 / Progress</p>
+            <h2>進捗状況</h2>
+        </div>
+
+        <ul class="progress-list">
+
+            <li class="progress-item">
+                <span>研究テーマ設定</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>先行研究調査</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>アンケート設計</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>現地調査</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>データ分析</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>論文執筆</span>
+                <span class="status completed">COMPLETED</span>
+            </li>
+
+            <li class="progress-item">
+                <span>発表準備</span>
+                <span class="status ongoing">IN PROGRESS</span>
+            </li>
+
+        </ul>
+
+    </div>
+</section>
+
+
+<!-- Results -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">07 / Results</p>
+            <h2>成果物</h2>
+        </div>
+
+        <div class="result-box">
+
+            <p>
+                現在，研究成果の発表準備を進めている．
+                今後，発表資料や研究成果を本ページに掲載する予定．
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- Footer -->
+
+<footer>
+    <div class="container">
+
+        <p>© 2026 Kaito Nagira</p>
+
+        <div class="back">
+            <a href="index.html">← Back to Portfolio</a>
+        </div>
+
+    </div>
+</footer>
 
 </body>
 </html>
